@@ -4,9 +4,7 @@ A beautiful, interactive React + Vite web application showcasing Yamaguchi Prefe
 
 ## 🌐 Live Demo
 
-**[View Live Site](YOUR_DEPLOYMENT_URL_HERE)** ← _Add your Vercel deployment URL here_
-
-> **Note:** Replace `YOUR_DEPLOYMENT_URL_HERE` with your actual deployment URL (e.g., `https://yamaguchi-app.vercel.app`)
+**[View Live Site](https://yamaguchi-app.vercel.app/)**
 
 ## ✨ Features
 

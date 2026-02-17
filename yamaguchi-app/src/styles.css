@@ -1,0 +1,457 @@
+/* user background + photo + kana font */
+:root {
+  --accent: #ff6b6b;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-ink: #0f1724;
+  --muted: #4b5563;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family:
+    "Noto Sans JP",
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  margin: 0;
+  color: var(--card-ink);
+  -webkit-font-smoothing: antialiased;
+  background-image: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+  /* url("/background.webp"); */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+}
+.page-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.hero {
+  padding: 48px 24px 24px;
+}
+.hero-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  align-items: start;
+}
+.title-block {
+  flex: 1;
+}
+h1 {
+  font-size: 44px;
+  margin: 0 0 8px;
+  letter-spacing: -0.6px;
+}
+.subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.stat-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 255, 255, 0.96)
+  );
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.08);
+  min-width: 200px;
+  color: var(--card-ink);
+  border: 1px solid rgba(2, 6, 23, 0.06);
+}
+.stat-card.highlight {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 235, 59, 0.12),
+    rgba(255, 189, 80, 0.06)
+  );
+  color: var(--card-ink);
+}
+.stat-icon {
+  font-size: 20px;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stat-value {
+  font-weight: 800;
+  font-size: 16px;
+}
+.cta {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--card-ink);
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 30px rgba(16, 24, 40, 0.06);
+}
+.map-block {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  width: 100%;
+}
+.static-map {
+  flex: 1;
+  min-width: 0;
+}
+.yamaguchi-map-image {
+  width: 100%;
+  height: 250px;
+  object-fit: fit;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.12);
+  display: block;
+}
+.interactive-map {
+  flex: 1;
+  min-width: 0;
+}
+.map {
+  height: 250px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.12);
+}
+.map-legend {
+  text-align: center;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+/***** page content & new sections *****/
+.content {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 24px 80px;
+}
+
+/* navbar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.7)
+  );
+  border-bottom: 1px solid rgba(16, 24, 40, 0.04);
+}
+.site-nav .nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+}
+.site-nav .logo {
+  font-weight: 800;
+  color: var(--card-ink);
+}
+.site-nav .nav-links a {
+  margin-left: 14px;
+  color: var(--card-ink);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.site-nav .nav-links a:hover {
+  background: rgba(16, 24, 40, 0.03);
+}
+
+/* sections */
+.section {
+  padding: 34px 0;
+  scroll-margin-top: 92px;
+}
+.section h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+/* carousel (places) */
+.carousel {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.carousel-window {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.06);
+  display: flex;
+  height: 600px;
+}
+.carousel-left {
+  flex: 0 0 72%;
+}
+.carousel-right {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+.carousel-title {
+  font-weight: 900;
+  font-size: 32px;
+  color: var(--card-ink);
+}
+.carousel-desc {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+.carousel-btn {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+}
+.dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex: 1;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+}
+.dot.active {
+  background: linear-gradient(90deg, #ff7aa2, #7b61ff);
+  box-shadow: 0 6px 16px rgba(123, 97, 255, 0.2);
+}
+
+/* food grid */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* products grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 380px;
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.1);
+  background: var(--card-bg);
+}
+.product-card .card-photo {
+  flex: 0 0 240px;
+}
+.product-card .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-card .card-body {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.product-card .card-body strong {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.food-card {
+  display: flex;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 420px;
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.1);
+  background: var(--card-bg);
+}
+.food-card .card-photo {
+  flex: 0 0 72%;
+}
+.food-card .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.food-card .card-body {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.food-card .card-body strong {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+/* festivals & tech */
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.festival-card {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 460px;
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.1);
+  background: var(--card-bg);
+}
+.festival-card .card-photo {
+  flex: 0 0 72%;
+}
+.festival-card .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.festival-card .card-body {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.festival-card .card-body strong {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.festival-overlay .small {
+  font-size: 12px;
+  opacity: 0.9;
+}
+.tech-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 28px 0;
+  font-size: 13px;
+}
+
+/* responsive */
+@media (max-width: 1000px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .map-block {
+    width: 100%;
+  }
+  .food-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .festival-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .products-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .carousel-window {
+    flex-direction: column;
+    height: auto;
+  }
+  .carousel-image {
+    height: 360px;
+  }
+  .site-nav .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+  .section {
+    padding: 24px 0;
+  }
+  .food-card,
+  .festival-card {
+    min-height: 360px;
+    flex-direction: column;
+  }
+  .food-card .card-photo,
+  .festival-card .card-photo {
+    flex-basis: auto;
+    height: 260px;
+  }
+  .food-card .card-body,
+  .festival-card .card-body {
+    padding: 12px;
+  }
+  .carousel-left,
+  .carousel-right {
+    flex-basis: 100%;
+  }
+}
